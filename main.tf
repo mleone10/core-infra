@@ -37,6 +37,14 @@ resource "aws_route53_record" "bluesky_domain" {
   records = ["did=did:plc:vrmm3txjmqcit4uyyrluihcq"]
 }
 
+resource "aws_route53_record" "wildcard_cname" {
+  zone_id = aws_route53_zone.mleone_dev.zone_id
+  name    = "*.mleone.dev"
+  type    = "CNAME"
+  ttl     = 300
+  records = ["home.mleone.dev"]
+}
+
 output "mleone_dev_zone_id" {
   description = "Zone ID for mleone.dev hosted zone"
   value       = aws_route53_zone.mleone_dev.id
